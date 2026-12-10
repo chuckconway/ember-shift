@@ -11,11 +11,17 @@ cd "${0:A:h}"
 : "${NOTARY_PROFILE:?Set NOTARY_PROFILE to your notarytool keychain profile (see RELEASING.md)}"
 [[ "$SIGN_IDENTITY" == "-" ]] && { echo "release.sh needs a Developer ID, not ad hoc signing" >&2; exit 1; }
 
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "Commit first: a release is built from a clean tree, so it matches a commit." >&2
+  exit 1
+fi
+
 version="$(<VERSION)"
 app="build/Ember Shift.app"
 zip="build/Ember-Shift-$version.zip"
 
-SIGN_IDENTITY="$SIGN_IDENTITY" INSTALL=0 ./build-app.sh
+# The build number only ever increases: it's the commit count.
+SIGN_IDENTITY="$SIGN_IDENTITY" BUILD_NUMBER="$(git rev-list --count HEAD)" UNIVERSAL=1 INSTALL=0 ./build-app.sh
 
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
@@ -26,5 +32,7 @@ xcrun stapler staple "$app"
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
 spctl --assess --type execute --verbose "$app"
+# Checking build/ registers it with LaunchServices; leave /Applications as the only registered copy.
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -u "$app" 2>/dev/null || true
 shasum -a 256 "$zip"
 echo "Release ready: $zip"

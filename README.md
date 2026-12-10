@@ -21,6 +21,10 @@ f.lux and Night Shift both follow the sun and give you little say in it. Ember S
 
 <img src="docs/images/schedule-window.png" width="520" alt="Schedule window with per-phase start, ease, warmth and brightness controls">
 
+## Download
+
+[Download Ember Shift](https://chuckconway.github.io/ember-shift/Ember-Shift.zip) (version 0.6.0, macOS 15 or later, Apple silicon and Intel, signed and notarized). Open the zip, drag **Ember Shift** into Applications, and open it. It doesn't update itself; to update, download it again and replace the copy in Applications.
+
 ## Install from source
 
 Requirements: macOS 15 or later, and Swift 6 (Xcode or the Command Line Tools: `xcode-select --install`).

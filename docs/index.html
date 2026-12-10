@@ -86,6 +86,10 @@
   .note { background: var(--surface); border-radius: 12px; padding: 20px 22px; color: var(--secondary); font-size: 16px; }
   .note strong { color: var(--text); }
   .note + .note { margin-top: 14px; }
+  ol.get { margin: 0; padding-left: 22px; font-size: 17px; }
+  ol.get li { margin-bottom: 14px; padding-left: 4px; }
+  ol.get li:last-child { margin-bottom: 0; }
+  .source-title { margin-top: 64px; }
   .limits { color: var(--secondary); padding-left: 20px; margin: 0; }
   .limits li { margin-bottom: 10px; }
   .limits strong { color: var(--text); }
@@ -113,7 +117,7 @@
     </a>
     <div class="navlinks">
       <a href="#features">Features</a>
-      <a href="#install">Install</a>
+      <a href="#install">Download</a>
       <a href="https://github.com/chuckconway/ember-shift">GitHub</a>
     </div>
   </nav>
@@ -126,7 +130,7 @@
       <h1>Warmer screens, on your&nbsp;terms.</h1>
       <p class="lede">Ember Shift warms and dims your display as evening comes. When you want it warmer, sooner, or darker, you take over, and the schedule waits.</p>
       <div class="ctas">
-        <a class="button primary" href="#install">Install from source</a>
+        <a class="button primary" href="Ember-Shift.zip">Download Ember Shift</a>
         <a class="button secondary" href="https://github.com/chuckconway/ember-shift">View on GitHub</a>
       </div>
       <ul class="facts">
@@ -202,21 +206,32 @@
 
   <section id="install">
     <div class="wrap">
-      <h2>Install from source</h2>
-      <p class="section-lede">You need macOS 15 or later and Swift 6, from Xcode or the Command Line Tools (<code>xcode-select --install</code>). A signed download is on the way.</p>
+      <h2>Get Ember Shift</h2>
+      <p class="section-lede">Version 0.6.0 for macOS 15 or later, on Apple silicon and Intel. Signed and notarized by Apple.</p>
+      <div class="steps">
+        <ol class="get">
+          <li><a href="Ember-Shift.zip">Download Ember Shift</a> and open the zip.</li>
+          <li>Drag <strong>Ember Shift</strong> into your <strong>Applications</strong> folder, then open it. Its icon appears in the menu bar.</li>
+          <li>To have it start with your Mac, click the gear in its panel and turn on <strong>Open Ember Shift at login</strong>.</li>
+        </ol>
+        <div>
+          <div class="note"><strong>Turn off Night Shift and quit f.lux first.</strong> They write the same display color tables and will fight Ember Shift. If f.lux is running, the panel offers to quit it.</div>
+          <div class="note"><strong>Location is optional.</strong> On first launch Ember Shift asks for your location to compute sun times. Decline and enter coordinates in Settings instead.</div>
+        </div>
+      </div>
+      <p class="section-lede" style="margin: 28px 0 0">Ember Shift doesn't update itself. To update, download it again and replace the copy in Applications. To uninstall, quit it and move it to the Trash; your screen returns to normal colors as soon as it quits.</p>
+
+      <h2 class="source-title">Or build from source</h2>
+      <p class="section-lede">You need Swift 6, from Xcode or the Command Line Tools (<code>xcode-select --install</code>).</p>
       <div class="steps">
         <pre><span class="c"># Get the code</span>
 git clone https://github.com/chuckconway/ember-shift.git
 cd ember-shift
 
-<span class="c"># Check, build, sign and install to ~/Applications</span>
-./build-app.sh
-
-<span class="c"># Launch</span>
-open ~/Applications/"Ember Shift.app"</pre>
+<span class="c"># Check, build, sign, install to /Applications and open</span>
+./build-app.sh</pre>
         <div>
-          <div class="note"><strong>Turn off Night Shift and quit f.lux first.</strong> They write the same display color tables and will fight Ember Shift. If f.lux is running, the panel offers to quit it.</div>
-          <div class="note"><strong>Location is optional.</strong> On first launch Ember Shift asks for your location to compute sun times. Decline and enter coordinates in Settings instead.</div>
+          <div class="note"><strong>Source builds are signed ad hoc.</strong> macOS may ask for location permission again after you rebuild.</div>
         </div>
       </div>
     </div>
@@ -229,8 +244,7 @@ open ~/Applications/"Ember Shift.app"</pre>
         <li><strong>Some displays can't be tinted.</strong> DisplayLink docks, Sidecar and AirPlay displays ignore gamma tables.</li>
         <li><strong>Screenshots look untinted.</strong> The tint is applied after the image is captured, so screenshots and recordings show normal colors.</li>
         <li><strong>It can't harm your monitor.</strong> Ember Shift only changes the Mac's color lookup table, the same mechanism calibration tools use. It never touches the monitor's backlight, firmware or settings, and macOS resets the table when the app quits, crashes or the Mac restarts.</li>
-        <li><strong>Turn it off for color-critical work.</strong> Photo and video editing need accurate color; click Daylight or quit the app.</li>
-        <li><strong>Source builds are signed ad hoc.</strong> macOS may ask for location permission again after you rebuild.</li>
+        <li><strong>Turn it off for color-critical work.</strong> Photo and video editing need accurate color. Right-click the menu bar icon, or click Turn off in the panel, to show true color for 15 minutes, an hour, until morning, or until you turn it back on.</li>
       </ul>
     </div>
   </section>
