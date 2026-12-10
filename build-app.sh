@@ -4,6 +4,7 @@
 #
 #   SIGN_IDENTITY  codesign identity; default "-" (ad hoc). release.sh passes a Developer ID.
 #   INSTALL=0      build and sign only; leave /Applications alone.
+#   UNIVERSAL=1    build for Apple silicon and Intel; release.sh sets it.
 set -euo pipefail
 cd "${0:A:h}"
 
@@ -13,12 +14,24 @@ build_number="${BUILD_NUMBER:-1}"
 
 swift run -c release EmberChecks
 swift run EmberKitChecks  # debug: it uses @testable import
-swift build -c release --product Ember
+if [[ "${UNIVERSAL:-0}" == 1 ]]; then
+  # One architecture at a time, copying each binary out before the next build replaces it.
+  for arch in arm64 x86_64; do
+    swift build -c release --product Ember --triple "$arch-apple-macosx15.0"
+    cp "$(swift build -c release --product Ember --triple "$arch-apple-macosx15.0" --show-bin-path)/Ember" ".build/Ember-$arch"
+  done
+  binary=.build/Ember-universal
+  lipo -create -output "$binary" .build/Ember-arm64 .build/Ember-x86_64
+  [[ "$(lipo -archs "$binary")" == "x86_64 arm64" ]] || { echo "Not universal: $(lipo -archs "$binary")" >&2; exit 1; }
+else
+  swift build -c release --product Ember
+  binary=.build/release/Ember
+fi
 
 app="build/Ember Shift.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
-cp .build/release/Ember "$app/Contents/MacOS/Ember"
+cp "$binary" "$app/Contents/MacOS/Ember"
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

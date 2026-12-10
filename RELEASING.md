@@ -27,13 +27,13 @@ Every build already uses hardened runtime and `Ember.entitlements`, which notari
    ```sh
    SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
    NOTARY_PROFILE=ember-notary \
-   BUILD_NUMBER=2 \
    ./release.sh
    ```
-   This produces `build/Ember-Shift-<version>.zip`, checks it with `spctl`, and prints its SHA-256.
-3. Tag the commit (`git tag v<version>`), push the tag, and attach the zip to a GitHub release along with its SHA-256.
+   It refuses uncommitted changes, so a release always matches a commit. It builds a universal binary (Apple silicon and Intel), produces `build/Ember-Shift-<version>.zip`, checks it with `spctl`, and prints its SHA-256.
+3. Copy the zip to `docs/Ember-Shift.zip`, the site's download link, and commit it. The site serves `main`, so the download goes live when that commit reaches `main`.
+4. Tag the release commit (`git tag v<version>`) and push the tag.
 
-`BUILD_NUMBER` must increase with every release; macOS uses it to tell builds apart.
+The build number is the commit count, so it increases with every release; macOS uses it to tell builds apart.
 
 ## If notarization fails
 
