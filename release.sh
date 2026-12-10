@@ -32,5 +32,7 @@ xcrun stapler staple "$app"
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
 spctl --assess --type execute --verbose "$app"
+# Checking build/ registers it with LaunchServices; leave /Applications as the only registered copy.
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -u "$app" 2>/dev/null || true
 shasum -a 256 "$zip"
 echo "Release ready: $zip"
